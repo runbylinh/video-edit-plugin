@@ -1,4 +1,4 @@
-# Phong cách edit tổng hợp (3 clip @hongfphuongw)
+# Phong cách edit tổng hợp (3 clip TikTok mẫu)
 
 Nguồn phân tích: `Download.mp4` (vlog, 67s), `Download (1).mp4` (Claude giúp edit video, 101s), `Download (2).mp4` (edit video bằng Claude Code, 69s). Cả ba là video dọc 576×1024, 30fps, đăng TikTok.
 Phân tích bằng khung hình, mốc cắt cảnh, chép lời và phổ âm thanh. Phần tiếng chỉ nghe qua phân tích, không nghe trực tiếp.
