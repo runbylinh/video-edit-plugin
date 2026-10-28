@@ -1,0 +1,9 @@
+node_modules/
+out/
+*.mp4
+*.mov
+*.wav
+*.m4a
+remotion/public/*.mp4
+remotion/public/brand/
+.DS_Store
