@@ -1,6 +1,6 @@
 {
   "name": "video-edit",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Agent dựng video dọc 9:16 tiếng Việt từ video thô: cắt lời vấp, phụ đề động theo brand, B-roll, motion graphic, xuất MP4 / bộ file có lớp cho CapCut, và chuyển video thành carousel.",
   "author": {"name": "Run By Linh"},
   "keywords": ["video", "edit", "tiktok", "reels", "phụ đề", "carousel", "tiếng Việt"]

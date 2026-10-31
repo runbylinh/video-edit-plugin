@@ -1,7 +1,8 @@
+import os
 import sys, json, re
-sys.path.insert(0,"/Users/tranthuylinh/.claude/plugins/cache/rbl-tools/video-edit/1.3.0/engine/scripts")
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","..","engine","scripts"))
 import build_captions as bc
-S="/private/tmp/claude-501/-Users-tranthuylinh-Claude-Code/3f8dbaec-30dc-4126-b542-ac2aab79ac54/scratchpad"
+S=os.environ.get("CLIP_WORK","work")  # thư mục làm việc (bw3.json, rm/keep.json…)
 raw=[r for r in json.load(open(S+"/bw3.json")) if r["s"]<91.12]
 FIX={"cloth":"Claude","ạt":"ads","prom":"prompt","Cạch":"Gạch","cải":"cài","Ta":"Chúng ta","cốt":"Code","web":"quét","biểu":"build","quát":"Claude","quá":"Claude","Auto":"auto","google":"Google","drive":"Drive","sheet":"Sheet","facebook":"Facebook","tiktok":"TikTok","meta":"Meta"}
 PROPER={"Claude","Content","Agent","Meta","Research","Strategy","Fanpage","Linh","Google","Drive","TikTok","Sheet","Facebook","Code","auto","Write","Calendar"}

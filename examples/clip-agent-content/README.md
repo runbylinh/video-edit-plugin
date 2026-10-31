@@ -1,6 +1,6 @@
-# clip-agent-content
+# clip-agent-content (dự án mẫu của video-edit)
 
-Mã dựng và tài liệu của clip "Claude Agent Research Content cực tiện lợi cho Marketers" (Run by Linh, TikTok và Reels).
+Trước đây là repo riêng `clip-agent-content`, nay gộp vào plugin `video-edit`. Mã dựng và tài liệu của clip "Claude Agent Research Content cực tiện lợi cho Marketers" (Run by Linh, TikTok và Reels).
 
 ## Có gì ở đây
 - `docs/phong-cach-edit-tong-hop.md`: tổng hợp phong cách edit từ ba clip mẫu (bố cục, chữ, hiệu ứng, icon, âm thanh) và cách áp dụng cho Run by Linh.
@@ -18,7 +18,7 @@ Cần runtime của plugin `video-edit` (`~/.video-agent`: ffmpeg, mlx-whisper, 
 2. `scripts/w3.py` chép lời, `scripts/caps2.py` tạo trang phụ đề, `scripts/prep.py` tạo các dải màn hình.
 3. Trong `remotion/`: `npx remotion render src/index.ts Style2 out.mp4 --props ../data/props2.json --public-dir public`.
 
-Các script còn đường dẫn tuyệt đối của máy dựng, cần sửa lại khi dùng chỗ khác.
+Đường dẫn đặt qua biến môi trường: `CLIP_WORK` (thư mục làm việc, mặc định `work/`), `CLIP_GHEP_THO` (bản ghép thô), `CLIP_MAN_HINH` (video quay màn hình). `caps2.py` dùng `engine/scripts` của chính plugin này.
 
 ## Quy tắc âm thanh
 Chỉ dùng `pop.mp3`. Không dùng `ting.mp3` và `woosh.mp3` (file woosh có giọng nói).

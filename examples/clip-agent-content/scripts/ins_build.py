@@ -1,5 +1,6 @@
+import os
 import subprocess, json
-S="/private/tmp/claude-501/-Users-tranthuylinh-Claude-Code/3f8dbaec-30dc-4126-b542-ac2aab79ac54/scratchpad"
+S=os.environ.get("CLIP_WORK","work")  # thư mục làm việc (bw3.json, rm/keep.json…)
 SC=S+"/screen.mp4"
 P=[(7706.28,7707.52),(7708.62,7712.55),(7712.74,7714.48),(7716.80,7718.46)]
 D=sum(b-a for a,b in P)

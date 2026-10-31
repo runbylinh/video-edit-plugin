@@ -7,7 +7,7 @@
       "name": "video-edit",
       "source": "./",
       "description": "Agent dựng video dọc 9:16 tiếng Việt: cắt lời vấp, phụ đề theo brand, B-roll, motion graphic, xuất MP4/CapCut, carousel.",
-      "version": "1.6.0"
+      "version": "1.6.1"
     }
   ]
 }

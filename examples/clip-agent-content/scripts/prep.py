@@ -1,6 +1,6 @@
 import numpy as np, subprocess, json, os
-S="/private/tmp/claude-501/-Users-tranthuylinh-Claude-Code/3f8dbaec-30dc-4126-b542-ac2aab79ac54/scratchpad"
-SC="/Users/tranthuylinh/Downloads/Source buổi 2.mp4"
+S=os.environ.get("CLIP_WORK","work")  # thư mục làm việc (bw3.json, rm/keep.json…)
+SC=os.environ.get("CLIP_MAN_HINH","source-man-hinh.mp4")  # video quay màn hình
 keep=json.load(open(S+"/rm/keep.json")); joins=keep["starts"][1:]
 def load(f,ss,d):
     r=subprocess.run(["ffmpeg","-v","error","-ss",str(ss),"-t",str(d),"-i",f,"-map","0:a:0","-ac","1","-ar","8000","-f","f32le","-"],capture_output=True)
