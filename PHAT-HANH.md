@@ -12,6 +12,7 @@ video-edit-plugin/                ← repo GitHub — phát cho mọi người
 ├── bin/va, bin/va.cmd            lệnh `va` (Mac/Linux/Git Bash · Windows CMD)
 ├── engine/                       code: scripts/ (Python), remotion/ (React), carousel/, setup.sh, setup.ps1, config.json
 ├── templates/                    brand kit mẫu (_mau) + CLAUDE.md cho studio
+├── examples/clip-agent-content/  dự án mẫu dựng trọn (gộp từ repo clip-agent-content cũ, đã xoá)
 └── HUONG-DAN.md                  hướng dẫn cho người dùng
 
 ~/.video-agent/                   ← runtime trên MỖI MÁY (Python, FFmpeg, Remotion node_modules) — giữ khi cập nhật plugin
