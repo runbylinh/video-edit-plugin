@@ -48,6 +48,7 @@ Việc từ Agent Content → luôn có `--ct`. Dự án đã có → `va status
 | 2 | Phụ đề theo brand | **captions** | — |
 | 3 | B-roll (dự án + thư viện brand) | **broll** | ⏸ Duyệt bảng B-roll + cảnh còn thiếu |
 | 4 | Motion graphic theo brief/brand | **motion** | ⏸ Duyệt bảng đồ hoạ (gộp với bước 3 nếu được) |
+| 4b | **Storyboard** (mục Storyboard bên dưới) | — | ⛔ **LUÔN dừng chờ duyệt storyboard rồi mới render**, kể cả chế độ "cứ làm luôn" và kể cả khi dựng lại sau góp ý |
 | 5 | Bản xem thử `va render <ten> --preview` | — | — |
 | 6 | **Duyệt chất lượng**: gọi subagent **video-qa** (Agent tool, subagent `video-edit:video-qa`) với tên dự án | — | Sửa các lỗi ❌ nó báo, dựng lại bản xem thử nếu có sửa. Ghi kết quả: `va sheet recap <ten> --buoc QA --qa "…"` |
 | 7 | Gửi bản xem thử + tóm tắt QA cho người dùng, **mời mở editor** để tự chỉnh (mục Editor bên dưới) | — | ⏸ Góp ý → sửa → lặp |
@@ -57,6 +58,14 @@ Việc từ Agent Content → luôn có `--ct`. Dự án đã có → `va status
 | 10 | Bàn giao lên Drive `02 Final/<tháng>/<VD · tên>` (nếu đã nối Drive) | **drive** mục D | ⏸ Người dùng kéo file lên → agent đối chiếu `va drive link … --kiem` mới báo xong |
 
 Chế độ "cứ làm luôn": bỏ qua các ⏸, chỉ dừng ở ⛔. Vẫn chạy video-qa.
+
+## Storyboard — bắt buộc trước mọi lần render
+Trước `va render` (bản xem thử lẫn bản cuối, lần đầu lẫn dựng lại), trình người dùng **storyboard** và chờ duyệt:
+- **Một ảnh tờ storyboard**: mỗi cảnh 1 khung hình chụp từ nguồn (`va gfx-still <ten> <giây>` hoặc ffmpeg), đánh số cảnh, ghép thành lưới; gửi ảnh cho người dùng.
+- **Bảng cảnh**, mỗi dòng: # · thời điểm trong video · mốc cắt nguồn · lời thoại (rút gọn) · hình (người nói / màn hình / khung minh hoạ) · đồ hoạ + từ khoá highlight · tiếng hiệu ứng · chuyển cảnh vào cảnh.
+- Kèm tổng thời lượng, vì sao các đoạn nối liền mạch (không nhặt rời rạc), những gì còn thiếu (cảnh quay, ảnh, tư liệu).
+- Người dùng sửa storyboard → cập nhật rồi trình lại. Chỉ render khi người dùng nói duyệt.
+Video ghép từ buổi học/livestream dài: ưu tiên một mạch nói liền, chỉ bỏ câu đệm; tránh nhặt câu ở nhiều chỗ xa nhau.
 Đã nối Sheet: các lệnh `va` tự xếp hàng ghi tab 01 / 03 — **`va sheet push` ở mỗi ⏸, sau QA, và trước khi kết thúc** (skill **sheet** mục B).
 Góp ý cần sửa → `va sheet recap <ten> --buoc Sửa --gop-y "…" --trang-thai "Cần sửa"`.
 

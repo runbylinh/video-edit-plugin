@@ -8,6 +8,8 @@ allowed-tools: Bash(va:*), Bash(${CLAUDE_PLUGIN_ROOT}/bin/va:*), Read, Write, Ed
 
 Lệnh `va` = `${CLAUDE_PLUGIN_ROOT}/bin/va`. Chạy trong thư mục studio.
 
+> **Storyboard bắt buộc:** trước khi render bất kỳ bản nào, trình storyboard (ảnh lưới khung hình + bảng cảnh) và chờ người dùng duyệt — xem mục Storyboard trong skill **edit-video**. Kể cả chế độ tự lái/không hỏi.
+
 ## A. Một video
 1. Hỏi gộp 1 lần (nếu chưa rõ): brand, có dùng template nào không (`va template list`), mật độ đồ hoạ (ít / vừa / nhiều),
    phong cách **chân thật — ít dấu hiệu AI** không (→ thêm `--style chan-that`, mật độ tự về ít; xem [quy tắc](../edit-video/chan-that.md)),

@@ -8,6 +8,8 @@ allowed-tools: Bash(va:*), Bash(${CLAUDE_PLUGIN_ROOT}/bin/va:*), Read, Write, Ed
 
 Lệnh `va` = `${CLAUDE_PLUGIN_ROOT}/bin/va`. Chạy trong thư mục studio.
 
+> **Storyboard bắt buộc:** trước khi render bất kỳ bản nào, trình storyboard (ảnh lưới khung hình + bảng cảnh) và chờ người dùng duyệt — xem mục Storyboard trong skill **edit-video**. Kể cả chế độ tự lái/không hỏi.
+
 1. **Hỏi gộp 1 lần:** brand, muốn mấy clip (mặc định 6), độ dài mỗi clip (mặc định 30–90 giây), chủ đề/ý nào ưu tiên.
 2. Tạo dự án chứa video dài: `va new <ten> <video> --brand <b> --ten "…"`.
 3. Chạy **nền**: `va highlights <ten> --de-xuat --n <n> --min <s> --max <s>` (tự chép lời nếu chưa có — lâu ~1,8× thời lượng).
