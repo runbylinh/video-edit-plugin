@@ -84,6 +84,9 @@ Góp ý cần sửa → `va sheet recap <ten> --buoc Sửa --gop-y "…" --trang
   - `scenes[].ai_request` (bấm ✨ Nhờ AI trong Storyboard) → **không thay bố cục đang dùng**; dựng 1–2 phương án mới và thêm vào `scenes[].variants` dạng `{"label": "…", "layout": "<tên bố cục tiếng Việt>", "ai": true, "graphics": [...], "broll": [...]}` (phần tử neo theo từ trong cảnh, cùng định dạng `graphics[]`/`broll[]`), đặt `ai_layout: true`, xoá `ai_request`. Người dùng tự chọn trong Storyboard.
   - Cuối cùng đặt `editor.banner` = 1 câu tóm tắt (ví dụ "Claude đã dựng 2 bố cục cho cảnh 3 và 7 — mở Storyboard, xem nhãn ✨"), lưu bằng `timeline_v2.save` để tăng `rev`. Editor đang mở: người dùng tải lại trang.
 
+## Style có sẵn: Giấy nhàu 3 vùng
+Video cắt từ buổi học / livestream có chiếu màn hình, kiểu tự nhiên: dùng template `templates/video-styles/giay-nhau-3-vung/` (README trong đó). Nền giấy trắng nhàu, khung người nói ngang ở giữa, màn hình và 4 kiểu sơ đồ (hub, pipeline, compare, steps) là cảnh riêng, phụ đề 1 dòng, từ khoá khối hồng. Vẫn trình storyboard trước khi dựng.
+
 ## Gu kênh, template, QA tự động
 - **Dự án có phong cách** (`project.json > style_preset`, xem `va status`): đọc file quy tắc tương ứng trong skill này (chan-that → [chan-that.md](chan-that.md)) — quy tắc phong cách **thắng** gợi ý "thêm đồ hoạ cho đỡ trống".
 - **Trước khi dựng:** đọc `brand-kit/<brand>/ho-so-kenh.md` (hồ sơ kênh tự học từ những gì người dùng đã sửa) và làm theo.

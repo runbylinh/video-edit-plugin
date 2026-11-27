@@ -1,0 +1,327 @@
+{
+ "duration": 74.0,
+ "blocks": [
+  {
+   "kind": "speaker",
+   "s": 0,
+   "e": 7.2
+  },
+  {
+   "kind": "dg",
+   "s": 7.2,
+   "e": 11.455,
+   "id": "bo-qua"
+  },
+  {
+   "kind": "dg",
+   "s": 11.455,
+   "e": 20.085,
+   "id": "ai"
+  },
+  {
+   "kind": "dg",
+   "s": 20.085,
+   "e": 31.375,
+   "id": "chat-doc",
+   "enter": true
+  },
+  {
+   "kind": "screen",
+   "s": 31.375,
+   "e": 35.2,
+   "src": "scr-chat-thuong.mp4",
+   "w": 1608,
+   "h": 1200,
+   "tag": "Chat thường",
+   "enter": true
+  },
+  {
+   "kind": "screen",
+   "s": 35.2,
+   "e": 42.92,
+   "src": "scr-fb-cua-ban.mp4",
+   "w": 2288,
+   "h": 1200,
+   "tag": "Claude Extension"
+  },
+  {
+   "kind": "screen",
+   "s": 42.92,
+   "e": 47.225,
+   "src": "scr-claude-bang.mp4",
+   "w": 978,
+   "h": 1200,
+   "tag": "Claude Extension",
+   "marks": [
+    {
+     "s": 43.4,
+     "e": 46.1,
+     "l": 1,
+     "t": 8,
+     "w": 42,
+     "h": 50
+    },
+    {
+     "s": 46.2,
+     "e": 47.225,
+     "l": 85,
+     "t": 8,
+     "w": 14,
+     "h": 50
+    }
+   ]
+  },
+  {
+   "kind": "speaker",
+   "s": 47.225,
+   "e": 49.64
+  },
+  {
+   "kind": "dg",
+   "s": 49.64,
+   "e": 59.69,
+   "id": "quet-gi"
+  },
+  {
+   "kind": "screen",
+   "s": 59.69,
+   "e": 62.525,
+   "src": "scr-fb-group.mp4",
+   "w": 2288,
+   "h": 1200,
+   "tag": "Claude đang quét",
+   "enter": true
+  },
+  {
+   "kind": "dg",
+   "s": 62.525,
+   "e": 71.03,
+   "id": "cach-lam"
+  },
+  {
+   "kind": "cta",
+   "s": 71.03,
+   "e": 74.0,
+   "big": "Lưu lại để *làm thử*",
+   "small": "Phần sau: tự xây agent nghiên cứu thị trường"
+  }
+ ],
+ "tops": [
+  {
+   "s": 0,
+   "e": 7.2,
+   "small": "",
+   "big": "Không có thời gian|*nghiên cứu thị trường*?",
+   "title": true
+  },
+  {
+   "s": 7.2,
+   "e": 11.455,
+   "small": "Doanh nghiệp nhỏ",
+   "big": "Khâu hay *bị bỏ qua*"
+  },
+  {
+   "s": 11.455,
+   "e": 20.085,
+   "small": "",
+   "big": "Để *AI* làm thay"
+  },
+  {
+   "s": 20.085,
+   "e": 31.375,
+   "small": "Chat thường",
+   "big": "Chỉ đọc được *web công khai*"
+  },
+  {
+   "s": 31.375,
+   "e": 35.2,
+   "small": "Cùng 1 câu lệnh · 1/2",
+   "big": "Chat thường: *sơ sài*"
+  },
+  {
+   "s": 35.2,
+   "e": 47.225,
+   "small": "Cùng 1 câu lệnh · 2/2",
+   "big": "Claude Extension: *gần đủ*"
+  },
+  {
+   "s": 47.225,
+   "e": 59.69,
+   "small": "",
+   "big": "Quét được *những gì*?"
+  },
+  {
+   "s": 59.69,
+   "e": 62.525,
+   "small": "",
+   "big": "Chỉ cần *ra lệnh*"
+  },
+  {
+   "s": 62.525,
+   "e": 71.03,
+   "small": "",
+   "big": "Làm thử ngay *3 bước*"
+  }
+ ],
+ "diagrams": {
+  "bo-qua": {
+   "type": "list",
+   "items": [
+    {
+     "at": 7.3,
+     "icon": "page",
+     "label": "Viết bài",
+     "state": "ok"
+    },
+    {
+     "at": 7.6,
+     "icon": "ads",
+     "label": "Chạy quảng cáo",
+     "state": "ok"
+    },
+    {
+     "at": 7.9,
+     "icon": "video",
+     "label": "Quay video",
+     "state": "ok"
+    },
+    {
+     "at": 9.72,
+     "icon": "search",
+     "label": "Nghiên cứu thị trường",
+     "state": "no"
+    }
+   ]
+  },
+  "ai": {
+   "type": "list",
+   "items": [
+    {
+     "at": 14.86,
+     "icon": "spark",
+     "label": "Đưa AI vào",
+     "hot": true
+    },
+    {
+     "at": 17.77,
+     "icon": "cursor",
+     "label": "Làm nhanh hơn",
+     "state": "ok"
+    },
+    {
+     "at": 18.47,
+     "icon": "search",
+     "label": "Quét nhiều thông tin hơn",
+     "state": "ok"
+    }
+   ]
+  },
+  "chat-doc": {
+   "type": "list",
+   "items": [
+    {
+     "at": 20.3,
+     "icon": "spark",
+     "label": "ChatGPT, Claude bản chat",
+     "hot": true
+    },
+    {
+     "at": 23.8,
+     "icon": "page",
+     "label": "Facebook của bạn",
+     "state": "no"
+    },
+    {
+     "at": 24.7,
+     "icon": "lock",
+     "label": "Group cần đăng nhập",
+     "state": "no"
+    },
+    {
+     "at": 29.81,
+     "icon": "globe",
+     "label": "Web công khai",
+     "state": "ok"
+    }
+   ]
+  },
+  "quet-gi": {
+   "type": "hub",
+   "centerAt": 49.8,
+   "items": [
+    {
+     "at": 53.64,
+     "logo": "target",
+     "label": "Fanpage đối thủ"
+    },
+    {
+     "at": 54.75,
+     "logo": "ads",
+     "label": "Quảng cáo đối thủ"
+    },
+    {
+     "at": 58.08,
+     "logo": "facebook",
+     "label": "Comment trong group"
+    }
+   ]
+  },
+  "cach-lam": {
+   "type": "steps",
+   "items": [
+    {
+     "at": 63.58,
+     "icon": "page",
+     "label": "Mở trang"
+    },
+    {
+     "at": 67.43,
+     "icon": "type",
+     "label": "Gõ câu lệnh"
+    },
+    {
+     "at": 70.29,
+     "icon": "cursor",
+     "label": "Nó tự quét"
+    }
+   ]
+  }
+ },
+ "sfx": [
+  {
+   "at": 7.3,
+   "src": "pop.mp3",
+   "vol": 0.4
+  },
+  {
+   "at": 14.86,
+   "src": "pop.mp3",
+   "vol": 0.4
+  },
+  {
+   "at": 23.8,
+   "src": "pop.mp3",
+   "vol": 0.4
+  },
+  {
+   "at": 31.375,
+   "src": "transition-soft.mp3",
+   "vol": 0.28
+  },
+  {
+   "at": 53.64,
+   "src": "pop.mp3",
+   "vol": 0.4
+  },
+  {
+   "at": 63.58,
+   "src": "pop.mp3",
+   "vol": 0.4
+  },
+  {
+   "at": 71.05,
+   "src": "pop.mp3",
+   "vol": 0.45
+  }
+ ]
+}
