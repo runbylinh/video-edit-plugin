@@ -1,4 +1,4 @@
-"""Tạo dự án video mới: projects/<ten>/{input,work,output} + project.json (brief). Chỉ SAO CHÉP file gốc.
+"""Tạo dự án video mới: projects/<ten>/{input,work,output,brief,performance} + project.json (brief). Chỉ SAO CHÉP file gốc.
 
   va new <ten> <video> --brand rbl [--script file] [--broll thư-mục]
          [--platform tiktok] [--length 60] [--style "năng động, nhiều chữ"] [--goal "theo dõi kênh"]
@@ -48,7 +48,7 @@ def main():
     ap.add_argument("--task", help="mã phiếu sản xuất (TASK-…) bên Agent Content")
     a = ap.parse_args()
     d = projects_dir() / a.name
-    for sub in ("input/broll", "work", "output/carousel"):
+    for sub in ("input/broll", "work", "output/carousel", "brief", "performance"):
         (d / sub).mkdir(parents=True, exist_ok=True)
     meta_file = d / "project.json"
     meta = json.loads(meta_file.read_text(encoding="utf-8")) if meta_file.exists() else {"created": str(date.today())}

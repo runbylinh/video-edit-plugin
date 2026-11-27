@@ -66,7 +66,7 @@
     ["File này là nơi quản lý mọi việc dựng video của brand: Brief / kịch bản, tư liệu (video thô, B-roll, nhạc), thành phẩm, quá trình sửa – duyệt."],
     [""],
     ["CÁCH DÙNG"],
-    ["1. Giao việc trực tiếp: nói với Claude (/video-edit:edit-video) và đưa video thô. Agent tạo dòng ở tab 01 với VD ID, ghi brief (kênh, độ dài, phong cách, CTA)."],
+    ["1. Giao việc trực tiếp: nói với Claude (/video-edit:video-edit) và đưa video thô. Agent tạo dòng ở tab 01 với VD ID, ghi brief (kênh, độ dài, phong cách, CTA)."],
     ["2. Việc từ Agent Content: kịch bản đã duyệt ở 04 Production được chép sang tab 01 (Nguồn = Agent 01 – Content, có CT ID), gắn nhãn [CHỈ ĐỌC — sửa ở Agent Content]. Muốn sửa lời thì sửa bên Agent Content."],
     ["3. Video thô của từng việc nằm ở Media Assets › 02 Video › 01 Source thô › 01 Footage theo việc › <VD ID · tên>. Link ghi ở cột Link footage thô."],
     ["4. Tư liệu dùng chung (B-roll, âm thanh, đồ hoạ động, video tham khảo) nằm trong 02 Video › 01 Source thô và có một dòng ở tab 02 Source. Nhạc: cột Quyền dùng phải rõ — Chưa rõ thì không dùng cho quảng cáo."],

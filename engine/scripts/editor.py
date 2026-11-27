@@ -63,7 +63,7 @@ class Editor:
         self.render_job = None
         tl = self.p.read_json("work/timeline.json")
         if not tl or not tl.get("clips"):
-            die("Dự án chưa có bản dựng (work/timeline.json) — dựng bằng /video-edit:edit-video trước.")
+            die("Dự án chưa có bản dựng (work/timeline.json) — dựng bằng /video-edit:video-edit trước.")
         if tl.get("version", 1) < 2:
             shutil.copy2(self.p.work / "timeline.json", self.p.work / "timeline.v1.json")
         self.faces = {"status": "chua"}

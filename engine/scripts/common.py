@@ -137,7 +137,7 @@ def brand_dir(name):
     d = studio() / "brand-kit" / name
     if not (d / "brand.json").exists():
         have = ", ".join(sorted(x.name for x in (studio() / "brand-kit").glob("*") if (x / "brand.json").exists()))
-        die(f"Không có brand '{name}'. Hiện có: {have or '(chưa có brand nào — tạo bằng skill brand-setup)'}")
+        die(f"Không có brand '{name}'. Hiện có: {have or '(chưa có brand nào — tạo bằng skill setup › thương hiệu)'}")
     return d
 
 
