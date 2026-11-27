@@ -18,8 +18,11 @@ def main():
     root = Path(a.path).expanduser().resolve()
     root.mkdir(parents=True, exist_ok=True)
     (root / STUDIO_MARKER).write_text("Thư mục studio của Video Edit Agent — đừng xoá file này.\n", encoding="utf-8")
-    for d in ("brand-kit", "projects"):
-        (root / d).mkdir(exist_ok=True)
+    # brand-kit/ + projects/ (dữ liệu dựng) · references/ (kho video mẫu, công thức kịch bản, công thức dựng)
+    # · assets/effects/ (kỹ thuật dựng tự phát triển, skill ky-thuat-moi)
+    for d in ("brand-kit", "projects", "references/video-samples", "references/script-formulas",
+              "references/formulas", "assets/effects"):
+        (root / d).mkdir(parents=True, exist_ok=True)
     mau = root / "brand-kit" / "_mau"
     if not mau.exists():
         shutil.copytree(TEMPLATES / "brand-kit" / "_mau", mau)

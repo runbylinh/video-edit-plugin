@@ -7,7 +7,8 @@ video-edit-plugin/                ← repo GitHub — phát cho mọi người
 ├── .claude-plugin/
 │   ├── plugin.json               tên "video-edit", version
 │   └── marketplace.json          marketplace "rbl-tools" (chứa chính plugin này, source "./")
-├── skills/                       edit-video · editor · setup · brand-setup · cut-stumbles · captions · broll · motion · export · carousel · drive · sheet · hoc-style · bien-the
+├── skills/                       nghien-cuu · phan-tich-kich-ban · hoc-style · ky-thuat-moi · kich-ban · loc-source · storyboard · edit-video (+ cut-stumbles · captions · broll · motion · export · editor · tu-lai) · video-dai · bien-the · carousel · danh-gia · promo · setup · brand-setup · drive · sheet
+├── workflows/quy-trinh.md        bản đồ 10 nhóm skill, bàn giao dữ liệu, điểm duyệt, thư mục
 ├── agents/video-qa.md            subagent duyệt bản xem thử (chỉ đọc, chạy model sonnet)
 ├── bin/va, bin/va.cmd            lệnh `va` (Mac/Linux/Git Bash · Windows CMD)
 ├── engine/                       code: scripts/ (Python), remotion/ (React), editor/ (giao diện Editor, đóng gói khi chạy), carousel/, setup.sh, setup.ps1, config.json

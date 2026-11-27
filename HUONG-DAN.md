@@ -97,6 +97,21 @@ Gõ **`/video-edit:editor`** (hoặc nói *"mở editor cho video …"*). Editor
 
 ---
 
+### Trước khi quay và sau khi đăng
+
+Agent làm được trọn vòng nghiên cứu → kịch bản → dựng → đánh giá (sơ đồ đầy đủ: `workflows/quy-trinh.md` trong plugin):
+
+| Việc | Gõ / nói | Kết quả lưu ở studio |
+|---|---|---|
+| Nghiên cứu video cùng ngành | `/video-edit:nghien-cuu` — *"nghiên cứu video ngành mỹ phẩm trên TikTok"* | `references/video-samples/` |
+| Rút công thức kịch bản | `/video-edit:phan-tich-kich-ban` | `references/script-formulas/` |
+| Rút công thức dựng + học style | `/video-edit:hoc-style` — *"phân tích cách dựng mấy video này"* | `references/formulas/`, `brand-kit/<b>/styles/` |
+| Học một hiệu ứng mới | `/video-edit:ky-thuat-moi` — *"học chuyển cảnh ở giây 0:12 video này"* | `assets/effects/`, `assets/catalog.csv` |
+| Viết kịch bản | `/video-edit:kich-ban` — *"viết kịch bản 45 giây về…"* | `projects/<ten>/brief/script.md` |
+| Duyệt phương án dựng | `/video-edit:storyboard` (tự chạy trước mọi lần render) | `projects/<ten>/work/storyboard/` |
+| Bản 4:5, vuông, ngang | *"làm bản 4:5 cho Feed"* (skill `video-dai`) | `output/final-4x5.mp4` |
+| Đánh giá video đã đăng | `/video-edit:danh-gia` — gửi ảnh chụp số liệu | `projects/<ten>/performance/` |
+
 ## 4. Câu lệnh mẫu
 
 | Bạn nói | Agent làm |
@@ -114,6 +129,7 @@ Gõ **`/video-edit:editor`** (hoặc nói *"mở editor cho video …"*). Editor
 | "làm video trước/sau", "so sánh gốc với bản edit" | video so sánh 1080×1920 (`va so-sanh`) |
 | "video này tốn bao nhiêu token / mất bao lâu" | biên lai (`va bien-lai`) |
 | "xuất cho CapCut", "cho mình file phụ đề srt" | xuất bộ file có lớp / .srt |
+| "làm bản 4:5 / vuông / ngang cho video X" | bản phụ đổi tỉ lệ, giữ bản 9:16 (`va render <ten> --ti-le 4:5`) |
 | "làm carousel 8 slide, CTA là lưu bài" | carousel 1080×1350 |
 | "video X đang tới đâu?", "có những dự án nào?" | báo tiến độ |
 | "kiểm tra máy giúp mình" | kiểm tra cài đặt |

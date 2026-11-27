@@ -92,3 +92,9 @@ Bỏ qua clip `loai_bo` và âm thanh.
 Báo ngắn: tổng số file, số clip mỗi nhóm, số clip cần xem lại kèm lý do chính, nơi chứa kết quả, có vào B-roll hay chưa.
 Không dán cả danh sách vì dashboard đã có, bấm vào từng ô là xem được mô tả. Dashboard còn chạy nền thì báo người dùng là cứ để mở,
 tắt khi không cần nữa.
+
+## 8. Phân tích source cho một dự án dựng
+Khi source thuộc một video cụ thể (bước đầu của dựng — trước **storyboard**), lập thêm danh mục cảnh cho dự án:
+- Clip có lời: `va new <ten> <clip chính> --brand <b>` + `va transcribe <ten>` (chạy nền) → transcript có mốc từng từ; đoạn vấp, lặp, lặng do **cut-stumbles** đánh dấu.
+- `projects/<ten>/brief/analysis/source.md`: bảng Cảnh (S01…) · file + giây gốc · nội dung · tag (A-roll/B-roll/màn hình/sản phẩm, nhân vật, bối cảnh, góc quay, mục đích) · đề xuất Giữ / Bỏ / Xem lại · ảnh đại diện (`brief/analysis/S01.jpg`).
+- Source không đổi → dùng lại kết quả đã lưu, chỉ phân tích phần mới. Không báo đã phân tích phần chưa thực sự đọc/nghe được; không xoá source.

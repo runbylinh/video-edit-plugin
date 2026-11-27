@@ -408,6 +408,18 @@ score, issues, rtl = qa.check(p, p.read_json("work/timeline.json"))
 assert isinstance(score, int)
 PYEOF
 
+echo "■ Cấu trúc 10 nhóm skill (1.15)"
+for d in references/video-samples references/script-formulas references/formulas assets/effects; do
+  [ -d "$T/st/$d" ] && ok "studio có $d" || bad "studio thiếu $d"
+done
+[ -d "$T/st/projects/chua-noi/brief" ] && [ -d "$T/st/projects/chua-noi/performance" ] && ok "dự án mới có brief/ + performance/" || bad "dự án thiếu brief/ hoặc performance/"
+expect_out "ti-le" "va render có tuỳ chọn --ti-le" "$VA" render --help
+for s in nghien-cuu phan-tich-kich-ban hoc-style ky-thuat-moi kich-ban loc-source storyboard edit-video video-dai danh-gia; do
+  f="$PLUGIN/skills/$s/SKILL.md"
+  head -4 "$f" 2>/dev/null | grep -q "^name: $s$" && ok "skill $s có SKILL.md đúng tên" || bad "skill $s thiếu/sai SKILL.md"
+done
+grep -q "skills/storyboard\|skill \*\*storyboard\*\*" "$PLUGIN/skills/tu-lai/SKILL.md" "$PLUGIN/skills/video-dai/SKILL.md" && ok "tu-lai/video-dai trỏ skill storyboard" || bad "chưa trỏ skill storyboard"
+
 cd "$PLUGIN" && rm -rf "$T"
 echo
 echo "Kết quả: $PASS đạt, $FAIL lỗi"
