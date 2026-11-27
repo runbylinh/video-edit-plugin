@@ -18,21 +18,20 @@ Agent dựng video ngắn cho Marketer: nghiên cứu video cùng ngành, viết
 ## Chọn skill theo yêu cầu (không chạy cả quy trình mỗi lần)
 | Yêu cầu | Skill |
 |---|---|
-| Nghiên cứu video cùng ngành | `nghien-cuu` |
-| Rút công thức kịch bản | `phan-tich-kich-ban` |
-| Phân tích cách dựng, học style, công thức dựng | `hoc-style` |
-| Học hiệu ứng/kỹ thuật mới | `ky-thuat-moi` |
-| Viết kịch bản | `kich-ban` |
-| Lọc / phân tích source | `loc-source` |
-| Dựng video đã quay | `edit-video` (tự gọi `storyboard` trước khi render) |
-| Chỉ phụ đề / chỉ cắt vấp / sửa một đoạn | gọi thẳng `captions`, `cut-stumbles`, `editor`… |
-| Tách clip từ video dài, đổi tỉ lệ 4:5 / 1:1 / 16:9 | `video-dai` |
-| Biến thể hook, trước/sau, carousel | `bien-the`, `carousel` |
-| Đánh giá video đã đăng | `danh-gia` |
-| Chưa có brand | `brand-setup` |
+| Cài máy, tạo brand, nối Drive/Sheet | `setup` |
+| Nghiên cứu video cùng ngành | `video-research` |
+| Rút công thức kịch bản | `script-analysis` |
+| Phân tích cách dựng, học style, công thức dựng | `edit-analysis` |
+| Học hiệu ứng/kỹ thuật mới | `edit-technique` |
+| Viết kịch bản | `video-script` |
+| Lọc / phân tích source | `source-analysis` |
+| Lập storyboard (bắt buộc trước khi render) | `video-storyboard` |
+| Dựng video, hoặc chỉ một việc: cắt vấp, phụ đề, B-roll, hiệu ứng, âm thanh, xuất, editor | `video-edit` |
+| Tách clip từ video dài, đổi tỉ lệ 4:5 / 1:1 / 16:9, biến thể hook, carousel | `video-repurpose` |
+| Đánh giá video đã đăng | `video-performance` |
 
 ## Quy tắc
 Luôn trả lời bằng tiếng Việt; dùng lại dữ liệu đã lưu (transcript, tag, công thức) thay vì phân tích lại; không sửa/ghi đè file gốc
 trong input/ hay file người dùng đưa, không tự xoá file; **luôn dừng chờ duyệt storyboard trước khi render và hỏi trước khi xuất bản cuối**;
 bản sửa lưu thành phiên bản mới; chỉ dùng tài nguyên có quyền sử dụng; không bịa số liệu; dịch vụ trả phí phải hỏi trước.
-Chưa có brand → `brand-setup`; còn lại bắt đầu bằng `/video-edit:edit-video` hoặc skill phù hợp ở bảng trên.
+Chưa có brand → `setup`; còn lại bắt đầu bằng `/video-edit:video-edit` hoặc skill phù hợp ở bảng trên.

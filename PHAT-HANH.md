@@ -7,7 +7,7 @@ video-edit-plugin/                ← repo GitHub — phát cho mọi người
 ├── .claude-plugin/
 │   ├── plugin.json               tên "video-edit", version
 │   └── marketplace.json          marketplace "rbl-tools" (chứa chính plugin này, source "./")
-├── skills/                       nghien-cuu · phan-tich-kich-ban · hoc-style · ky-thuat-moi · kich-ban · loc-source · storyboard · edit-video (+ cut-stumbles · captions · broll · motion · export · editor · tu-lai) · video-dai · bien-the · carousel · danh-gia · promo · setup · brand-setup · drive · sheet
+├── skills/                       setup · video-research · script-analysis · edit-analysis · edit-technique · video-script · source-analysis · video-storyboard · video-edit · video-repurpose · video-performance (mỗi skill: SKILL.md + file chức năng)
 ├── workflows/quy-trinh.md        bản đồ 10 nhóm skill, bàn giao dữ liệu, điểm duyệt, thư mục
 ├── agents/video-qa.md            subagent duyệt bản xem thử (chỉ đọc, chạy model sonnet)
 ├── bin/va, bin/va.cmd            lệnh `va` (Mac/Linux/Git Bash · Windows CMD)
@@ -57,7 +57,7 @@ public nếu muốn ai cũng cài được (khi đó không cần mời).
 | Sheet Hệ thống Dựng video (1.2.0) — `va sheet`, ghi theo từng bước, `va approve` | ✅ `bash tests/run.sh` 25/25; nối Sheet RBL thật, ghi dòng VD-261023-01 qua connector |
 | Tiếng hiệu ứng SFX (1.3.0) — `brand.json > sfx`, ghi đè từng đồ hoạ, lớp `5-hieu-ung-am-thanh.m4a` | ✅ `bash tests/run.sh` 33/33; dựng thử `--preview` bản sao dự án b5ft-founder với SFX tự tạo bằng ffmpeg. ⚠️ chưa thử với file SFX thật trên Drive, chưa thử lớp SFX trong CapCut |
 | Hiệu ứng đợt 1 (1.4.0) — 8 hiệu ứng lớp video (WhipPan, GlitchCut, LightLeak, IrisWipe, PixelDissolve, FilmBurn, Spotlight, SplitScreen), LineCallout, ZoomPunch digital zoom; `va fx-import`, `va fx-list`, `va sfx-split` | ✅ `bash tests/run.sh` 42/42; `va gfx-gallery --brand rbl`; dựng thử `--preview` bản sao b5ft-founder (12 hiệu ứng + tiếng thật cắt từ file tổng hợp). ⚠️ chưa thử bản 1080p đầy đủ, chưa thử lớp video có hiệu ứng trong CapCut; `--layer overlay` không mang theo hoà trộn screen (FilmBurn nằm ở lớp video) |
-| Video promo sản phẩm (1.8.0–1.9.0) — skill `promo`; từ 1.9.0 bộ shotcraft bản RBL (tiếng Việt, bỏ thương hiệu tác giả, Apache-2.0 + NOTICE) nằm trong `shotcraft/`, chép ra `~/.video-agent/shotcraft` khi dùng | ✅ build/test/render mẫu Ink Press và demo trên máy RBL. ⚠️ chưa làm trọn một video promo 9:16 thật. Cập nhật bản shotcraft: sửa ở repo local `video-shotcraft` nhánh `rbl`, rồi `git archive rbl` đè vào `shotcraft/` và đổi `.rbl-version` |
+| Video promo sản phẩm (1.8.0–1.9.0) — skill `video-edit › promo`; từ 1.9.0 bộ shotcraft bản RBL (tiếng Việt, bỏ thương hiệu tác giả, Apache-2.0 + NOTICE) nằm trong `shotcraft/`, chép ra `~/.video-agent/shotcraft` khi dùng | ✅ build/test/render mẫu Ink Press và demo trên máy RBL. ⚠️ chưa làm trọn một video promo 9:16 thật. Cập nhật bản shotcraft: sửa ở repo local `video-shotcraft` nhánh `rbl`, rồi `git archive rbl` đè vào `shotcraft/` và đổi `.rbl-version` |
 
 ## License
 Remotion: miễn phí cho cá nhân và công ty ≤ 3 người. RBL ≥ 4 người dùng cho công việc → mua Company License.

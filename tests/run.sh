@@ -414,11 +414,24 @@ for d in references/video-samples references/script-formulas references/formulas
 done
 [ -d "$T/st/projects/chua-noi/brief" ] && [ -d "$T/st/projects/chua-noi/performance" ] && ok "dự án mới có brief/ + performance/" || bad "dự án thiếu brief/ hoặc performance/"
 expect_out "ti-le" "va render có tuỳ chọn --ti-le" "$VA" render --help
-for s in nghien-cuu phan-tich-kich-ban hoc-style ky-thuat-moi kich-ban loc-source storyboard edit-video video-dai danh-gia; do
+for s in setup video-research script-analysis edit-analysis edit-technique video-script source-analysis video-storyboard video-edit video-repurpose video-performance; do
   f="$PLUGIN/skills/$s/SKILL.md"
   head -4 "$f" 2>/dev/null | grep -q "^name: $s$" && ok "skill $s có SKILL.md đúng tên" || bad "skill $s thiếu/sai SKILL.md"
 done
-grep -q "skills/storyboard\|skill \*\*storyboard\*\*" "$PLUGIN/skills/tu-lai/SKILL.md" "$PLUGIN/skills/video-dai/SKILL.md" && ok "tu-lai/video-dai trỏ skill storyboard" || bad "chưa trỏ skill storyboard"
+[ "$(ls -d "$PLUGIN"/skills/*/ | wc -l | tr -d ' ')" = 11 ] && ok "đúng 11 skill" || bad "số skill khác 11"
+"$PY" - "$PLUGIN" <<'PYEOF' && ok "link file chức năng trong SKILL.md đều tồn tại, không còn tên skill cũ" || bad "link hỏng hoặc còn tên skill cũ"
+import re, sys
+from pathlib import Path
+root = Path(sys.argv[1]) / "skills"
+old = r"(/video-edit:|skill \*\*|\*\*)(edit-video|cut-stumbles|captions|broll|motion|export|tu-lai|promo|video-dai|bien-the|carousel|loc-source|storyboard|hoc-style|nghien-cuu|phan-tich-kich-ban|ky-thuat-moi|kich-ban|danh-gia|brand-setup|drive|sheet)(\*\*|\b)"
+for f in root.rglob("*.md"):
+    t = f.read_text(encoding="utf-8")
+    for link in re.findall(r"\]\(([\w.-]+\.md)\)", t):
+        assert (f.parent / link).exists(), (f, link)
+    assert not re.search(old, t), (f, re.search(old, t).group(0))
+    if f.name == "SKILL.md":
+        assert re.search(r"^name: " + f.parent.name + "$", t, re.M), f
+PYEOF
 
 cd "$PLUGIN" && rm -rf "$T"
 echo
