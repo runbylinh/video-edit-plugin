@@ -83,11 +83,11 @@ def autopilot(src, brand=None, ten=None, template=None, muc_do="vua", render=Tru
         p.write_json("work/autopilot.json", st)
 
     try:
-        if not p.read_json("work/transcript.json"):
+        if not p.read_json("work/transcript.json", default={}):
             step("Chép lời")
             save_status()
             run_va(["transcribe", name], log)
-        if not p.read_json("work/cut-plan.json"):
+        if not p.read_json("work/cut-plan.json", default={}):
             step("Cắt vấp + khoảng lặng")
             run_va(["cut-plan", name], log)
         step("Áp cắt")
