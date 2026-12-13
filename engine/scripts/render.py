@@ -2,6 +2,7 @@
 
   va render <ten> --preview          → output/final-preview.mp4 (540×960, nhanh để xem thử)
   va render <ten>                    → output/final.mp4         (1080×1920, 30fps — HỎI DUYỆT TRƯỚC)
+  va render <ten> --ti-le 4:5        → output/final-4x5.mp4 (bản phụ cho Feed; 1:1, 16:9 tương tự — nền nhoè, không kéo giãn)
   va render <ten> --layer overlay    → 1 lớp riêng (dùng cho bước export): video | broll | overlay | music | sfx
   va studio <ten>                    → mở Remotion Studio trên trình duyệt để xem/tua từng khung
 """
@@ -99,7 +100,7 @@ def resolve(p, tl):
     color = {**(brand.get("color_grade") or {}), **(tl.get("color") or {})}
     if color.get("smooth_face") and color.get("smooth") and (p.work / "faces.json").exists():
         tl["faces"] = json.loads((p.work / "faces.json").read_text(encoding="utf-8"))
-    aspect = (tl.get("editor") or {}).get("aspect")
+    aspect = ASPECT_OVERRIDE or (tl.get("editor") or {}).get("aspect")
     if aspect in ASPECTS and aspect != "9:16":
         # xuất tỉ lệ khác: khung mới + video giữ trọn trong khung, nền nhoè (đồ hoạ/phụ đề đặt theo tỉ lệ nên tự co giãn)
         tl["width"], tl["height"] = ASPECTS[aspect]
@@ -117,6 +118,7 @@ def resolve(p, tl):
 
 
 _DUR = {}
+ASPECT_OVERRIDE = None  # va render --ti-le 4:5 → xuất bản phụ, không đụng tỉ lệ trong timeline
 ASPECTS = {"9:16": (1080, 1920), "4:5": (1080, 1350), "1:1": (1080, 1080), "16:9": (1920, 1080)}
 
 
@@ -209,7 +211,11 @@ def main():
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--studio", action="store_true")
     ap.add_argument("--layer", choices=list(LAYERS), default="full")
+    ap.add_argument("--ti-le", dest="ti_le", choices=list(ASPECTS),
+                    help="xuất thêm bản tỉ lệ khác (4:5, 1:1, 16:9) → output/final-4x5.mp4, giữ nguyên bản gốc")
     a = ap.parse_args()
+    global ASPECT_OVERRIDE
+    ASPECT_OVERRIDE = a.ti_le
     p = Project(a.project)
     if a.studio:
         pub, props = prepare(p)
@@ -220,11 +226,13 @@ def main():
     name = "final-preview" if a.preview else "final"
     if a.layer != "full":
         name = f"layer-{a.layer}"
+    if a.ti_le and a.ti_le != "9:16":
+        name += "-" + a.ti_le.replace(":", "x")
     out = p.output / f"{name}{LAYERS[a.layer][0]}"
     info(f"Dựng {out.name} bằng Remotion…")
     sec = render(p, out, a.layer, a.preview)
     info(f"Xong trong {sec:.0f}s → {out.relative_to(p.dir)}")
-    if a.layer == "full":
+    if a.layer == "full" and not (a.ti_le and a.ti_le != "9:16"):
         import tracker
         meta = p.meta
         tl = p.read_json("work/timeline.json")

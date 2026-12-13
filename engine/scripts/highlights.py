@@ -195,7 +195,7 @@ def make(p):
                 subprocess.run(va + ["apply-cuts", name], check=True, capture_output=True)
                 subprocess.run(va + ["captions", name], check=True, capture_output=True)
         made.append(name)
-    info(f"Đã tạo {len(made)} dự án con: {', '.join(made)}. Dựng tiếp: va autopilot <ten-con> hoặc /video-edit:edit-video.")
+    info(f"Đã tạo {len(made)} dự án con: {', '.join(made)}. Dựng tiếp: va autopilot <ten-con> hoặc /video-edit:video-edit.")
     return made
 
 

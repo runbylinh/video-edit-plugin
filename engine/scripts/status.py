@@ -95,7 +95,7 @@ def status(name):
 def list_projects():
     pd = projects_dir()
     kits = sorted(x.name for x in (studio() / "brand-kit").glob("*") if (x / "brand.json").exists() and not x.name.startswith("_"))
-    print(f"Studio: {studio()}\nBrand: {', '.join(kits) or '(chưa có — tạo bằng skill brand-setup)'}")
+    print(f"Studio: {studio()}\nBrand: {', '.join(kits) or '(chưa có — tạo bằng skill setup › thương hiệu)'}")
     names = sorted(d.name for d in pd.iterdir() if d.is_dir()) if pd.exists() else []
     print("Các dự án:" if names else "Chưa có dự án nào.")
     for n in names:

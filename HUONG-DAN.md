@@ -47,7 +47,7 @@ Mỗi thương hiệu / khách hàng một **brand kit** riêng trong `brand-kit
 
 ## 3. Dựng video
 
-Gõ **`/video-edit:edit-video`** (hoặc nói *"dựng video này giúp mình"* rồi kéo video vào).
+Gõ **`/video-edit:video-edit`** (hoặc nói *"dựng video này giúp mình"* rồi kéo video vào).
 
 Agent hỏi **brief** 1 lần: brand nào · đăng kênh nào · dài bao nhiêu · phong cách · mục tiêu/CTA · kịch bản · B-roll.
 Rồi làm và **dừng cho bạn duyệt**:
@@ -76,7 +76,7 @@ token Claude ước tính từ nhật ký trên máy).
 
 ### Lọc source (thư mục video/ảnh lộn xộn)
 
-Gõ **`/video-edit:loc-source`** (hoặc nói *"lọc source trong thư mục …"*). Agent xem 3 khung hình (đầu, giữa, cuối) của từng
+Gõ **`/video-edit:source-analysis`** (hoặc nói *"lọc source trong thư mục …"*). Agent xem 3 khung hình (đầu, giữa, cuối) của từng
 clip, xếp vào nhóm, viết mô tả và từ khoá, đánh dấu clip mờ, tối, rung, quay nhầm hoặc trùng. Dashboard trên trình duyệt
 (`http://localhost:5189`) cho bạn xem trực tiếp từng clip bay vào nhóm của nó.
 - Kết quả là thư mục mới `<tên> (đã lọc)/01 <nhóm>/…`, `00 Cần xem lại/…`. **File gốc giữ nguyên**: thư mục mới chỉ chứa bản ảo nên không tốn thêm dung lượng.
@@ -85,7 +85,7 @@ clip, xếp vào nhóm, viết mô tả và từ khoá, đánh dấu clip mờ, 
 
 ### Tự chỉnh bằng Editor (không tốn token)
 
-Gõ **`/video-edit:editor`** (hoặc nói *"mở editor cho video …"*). Editor mở trên trình duyệt (`http://localhost:5188`):
+Gõ **`/video-edit:video-edit`** (hoặc nói *"mở editor cho video …"*). Editor mở trên trình duyệt (`http://localhost:5188`):
 
 - **Bấm thẳng vào chữ / đồ hoạ trên video** để chọn — kéo để dời, kéo góc để đổi cỡ; bảng bên phải sửa nội dung, font, màu, vị trí, thời gian.
 - **Timeline**: kéo khối để dời, kéo hai đầu để đổi lúc hiện/tắt; **chuột phải** để nhân bản / ẩn / khoá / xoá / tách; nút **+** đầu mỗi hàng để thêm chữ, đồ hoạ, B-roll, tiếng. Phím: Space phát, ←→ từng khung, Delete xoá, ⌘D nhân bản, S tách.
@@ -96,6 +96,22 @@ Gõ **`/video-edit:editor`** (hoặc nói *"mở editor cho video …"*). Editor
 - **Lưu** (⌘S) → **Xuất video** (ra `output/edit-<n>.mp4`, không ghi đè bản cũ) → **Bàn giao** khi đã duyệt.
 
 ---
+
+### Trước khi quay và sau khi đăng
+
+Agent gồm **11 skill**: `setup` + 10 skill nghiên cứu → kịch bản → hậu kỳ → đánh giá (sơ đồ đầy đủ: `workflows/quy-trinh.md` trong plugin).
+Không cần nhớ tên skill — cứ nói việc cần làm, Claude tự chọn.
+
+| Việc | Gõ / nói | Kết quả lưu ở studio |
+|---|---|---|
+| Nghiên cứu video cùng ngành | `/video-edit:video-research` — *"nghiên cứu video ngành mỹ phẩm trên TikTok"* | `references/video-samples/` |
+| Rút công thức kịch bản | `/video-edit:script-analysis` | `references/script-formulas/` |
+| Rút công thức dựng + học style | `/video-edit:edit-analysis` — *"phân tích cách dựng mấy video này"* | `references/formulas/`, `brand-kit/<b>/styles/` |
+| Học một hiệu ứng mới | `/video-edit:edit-technique` — *"học chuyển cảnh ở giây 0:12 video này"* | `assets/effects/`, `assets/catalog.csv` |
+| Viết kịch bản | `/video-edit:video-script` — *"viết kịch bản 45 giây về…"* | `projects/<ten>/brief/script.md` |
+| Duyệt phương án dựng | `/video-edit:video-storyboard` (tự chạy trước mọi lần render) | `projects/<ten>/work/storyboard/` |
+| Bản 4:5, vuông, ngang | *"làm bản 4:5 cho Feed"* (skill `video-repurpose`) | `output/final-4x5.mp4` |
+| Đánh giá video đã đăng | `/video-edit:video-performance` — gửi ảnh chụp số liệu | `projects/<ten>/performance/` |
 
 ## 4. Câu lệnh mẫu
 
@@ -114,10 +130,11 @@ Gõ **`/video-edit:editor`** (hoặc nói *"mở editor cho video …"*). Editor
 | "làm video trước/sau", "so sánh gốc với bản edit" | video so sánh 1080×1920 (`va so-sanh`) |
 | "video này tốn bao nhiêu token / mất bao lâu" | biên lai (`va bien-lai`) |
 | "xuất cho CapCut", "cho mình file phụ đề srt" | xuất bộ file có lớp / .srt |
+| "làm bản 4:5 / vuông / ngang cho video X" | bản phụ đổi tỉ lệ, giữ bản 9:16 (`va render <ten> --ti-le 4:5`) |
 | "làm carousel 8 slide, CTA là lưu bài" | carousel 1080×1350 |
 | "video X đang tới đâu?", "có những dự án nào?" | báo tiến độ |
 | "kiểm tra máy giúp mình" | kiểm tra cài đặt |
-| "làm video giới thiệu website/app này", "video ra mắt tính năng" | video promo từ ảnh chụp sản phẩm (skill `promo`, lần đầu agent tự cài thư viện ~1 phút) |
+| "làm video giới thiệu website/app này", "video ra mắt tính năng" | video promo từ ảnh chụp sản phẩm (skill `video-edit › promo`, lần đầu agent tự cài thư viện ~1 phút) |
 
 ---
 

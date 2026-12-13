@@ -38,7 +38,7 @@ COMMANDS = {
     "fx-import": ("fx_assets.py", ["import"], "nhập hiệu ứng dạng file (kẻ line trong suốt, film burn) vào brand: va fx-import <zip|thư-mục> --brand <b>"),
     "fx-list": ("fx_assets.py", ["list"], "danh sách hiệu ứng dạng file của brand [--brand b]"),
     "sfx-split": ("fx_assets.py", ["split"], "cắt file tổng hợp tiếng hiệu ứng thành từng file: va sfx-split <file> --brand <b> [--names …] [--dry]"),
-    "render": ("render.py", [], "dựng video [--preview] [--layer video|broll|overlay|music|sfx]"),
+    "render": ("render.py", [], "dựng video [--preview] [--ti-le 4:5|1:1|16:9] [--layer video|broll|overlay|music|sfx]"),
     "studio": ("render.py", ["--studio"], "mở Remotion Studio"),
     "gfx-suggest": ("roles.py", [], "gợi ý đồ hoạ theo vai trò câu: va gfx-suggest <ten> [--muc-do it|vua|nhieu] [--apply]"),
     "style": ("styles.py", [], "phong cách cả video: va style list | va style <ten> chan-that [--nhac] | --bo"),

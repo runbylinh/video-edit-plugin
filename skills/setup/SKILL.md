@@ -1,35 +1,23 @@
 ---
 name: setup
-description: Cài đặt Video Edit Agent lần đầu trên máy (Mac hoặc Windows) và tạo thư mục studio. Dùng khi người dùng nói "cài đặt video agent", "setup", hoặc khi va doctor báo thiếu công cụ / "Chưa cài đặt".
-allowed-tools: Bash(va:*), Bash(${CLAUDE_PLUGIN_ROOT}/bin/va:*), Bash(node:*), Read
+description: Hoạch định và thiết lập Agent Edit Video — cài công cụ lần đầu trên máy (Mac/Windows) và tạo studio; thiết lập thương hiệu (brand kit: màu, font, logo, nhạc, giọng văn, thư viện B-roll, video mẫu); tổ chức dữ liệu và lưu trữ với Google Drive (lưu source, bàn giao thành phẩm) và Google Sheet theo dõi dựng video. Dùng khi người dùng nói "cài đặt video agent", "setup", "kiểm tra máy", "tạo brand", "thêm brand khách hàng", "đổi màu/logo/font", "nối Drive", "đưa video lên Drive", "bàn giao video", "nối Sheet", "đồng bộ Sheet", hoặc khi va doctor báo thiếu công cụ, hoặc gõ /video-edit:setup.
+allowed-tools: Bash(va:*), Bash(${CLAUDE_PLUGIN_ROOT}/bin/va:*), Bash(node:*), Read, Write, Edit
 ---
 
-# Cài đặt
+# Thiết lập Agent Edit Video
 
-Lệnh `va` = `${CLAUDE_PLUGIN_ROOT}/bin/va` (dùng đường dẫn đầy đủ nếu `va` không chạy).
+Lệnh `va` = `${CLAUDE_PLUGIN_ROOT}/bin/va`. Bản đồ cả agent: `${CLAUDE_PLUGIN_ROOT}/workflows/quy-trinh.md`.
 
-1. **Node.js**: `node -v`. Chưa có → hướng dẫn người dùng tải bản **LTS** ở https://nodejs.org, cài như phần mềm
-   bình thường, rồi **khởi động lại Claude** và quay lại. (Agent không tự cài được vì cần quyền máy.)
-2. **Cài phần còn lại** — không cần mật khẩu/quyền admin, chạy nền, 5–15 phút tuỳ mạng:
-   ```
-   va setup
-   ```
-   Cài vào `~/.video-agent` (Windows: `%USERPROFILE%\.video-agent`): Python 3.12, FFmpeg, thư viện chuyển giọng nói,
-   Chromium (carousel), Remotion (dựng video). Dùng chung cho mọi studio, giữ nguyên khi cập nhật plugin.
-3. `va doctor` → tất cả ✅ (riêng "Model chuyển giọng nói" ở `~/.video-agent/models` sẽ tự tải ~3GB ở lần đầu dùng — báo trước người dùng).
-4. **Studio**: hỏi người dùng muốn đặt ở đâu (gợi ý Mac `~/Video Studio`, Windows `C:\Users\<tên>\Video Studio`) →
-   `va studio-init "<đường-dẫn>"`. Nhắc: từ nay mở Claude Code (tab Code) **tại thư mục studio** này.
-5. Chưa có brand → chuyển sang skill **brand-setup**.
-6. (Tuỳ chọn) Nối Google Drive `Media Assets/02 Video` để lưu video thô, lấy thư viện chung và bàn giao bản cuối →
-   skill **drive** mục A.
+## Chức năng — chỉ đọc file của việc đang làm
+| Việc | File | Khi nào |
+|---|---|---|
+| Cài đặt máy + tạo studio | [cai-dat.md](cai-dat.md) | lần đầu, `va doctor` báo thiếu, chưa có thư mục studio |
+| Thiết lập thương hiệu | [thuong-hieu.md](thuong-hieu.md) | chưa có brand, thêm khách hàng, đổi nhận diện, học từ video mẫu |
+| Google Drive | [drive.md](drive.md) | nối Drive, lưu footage, đồng bộ thư viện, bàn giao bản cuối |
+| Google Sheet theo dõi | [sheet.md](sheet.md) | nối / tạo Sheet "Hệ thống Dựng video", đồng bộ sau mỗi bước |
 
-## Lưu ý theo máy
-- **Mọi máy (kể cả Mac chip Apple)**: chuyển giọng nói bằng faster-whisper large-v3 chạy CPU, model cục bộ ở
-  `~/.video-agent/models/faster-whisper-large-v3` (từ điển `vocabulary.json`, tự tải ~3GB lần đầu). Chậm: Mac M-series
-  ~1,2 giây xử lý cho 1 giây video; Mac Intel / Windows có thể 5–15 phút cho video 3 phút.
-  Mac chip Apple cần nhanh hơn: `va transcribe <ten> --backend mlx` (~1 phút cho video 3 phút, không dùng `vocabulary.json`).
-  Máy yếu: dùng `va transcribe <ten> --model large-v3-turbo` (nhanh hơn ~3 lần, kém chính xác hơn chút),
-  hoặc OpenAI API (trả phí — phải hỏi trước). Không sửa file bên trong plugin.
-- **Windows**: Claude Code chạy lệnh bằng Git Bash nên `va` dùng được. Nếu người dùng tự mở CMD/PowerShell thì
-  dùng `va.cmd` trong thư mục `bin` của plugin.
-- Lỗi mạng khi cài → chạy lại `va setup` (phần đã cài sẽ được bỏ qua).
+## Thứ tự cho người mới
+1. `va doctor` → thiếu thì làm theo [cai-dat.md](cai-dat.md) → `va studio-init <thư-mục>` (tạo `brand-kit/`, `projects/`, `references/`, `assets/`, `CLAUDE.md`).
+2. Brand đầu tiên → [thuong-hieu.md](thuong-hieu.md).
+3. Lưu trữ (tuỳ chọn): Drive → [drive.md](drive.md); theo dõi bằng Sheet → [sheet.md](sheet.md).
+4. Xong: giới thiệu 10 skill (nghiên cứu → kịch bản → hậu kỳ → đánh giá) theo `workflows/quy-trinh.md`, gợi ý bắt đầu bằng `/video-edit:video-edit` nếu đã có video.

@@ -11,7 +11,7 @@ màu (theme + chỉnh màu), nhạc, âm lượng, tỉ lệ khung, tốc độ.
 Áp lên video khác độ dài — co giãn thời gian: 3 giây đầu giữ nguyên, 4 giây cuối neo vào cuối video, phần giữa giãn theo tỉ lệ;
 rồi mỗi đồ hoạ bám vào đầu câu gần nhất (neo theo từ → cắt lại vẫn đúng). Đồ hoạ cũ do template trước thêm thì thay hết,
 phần người dùng tự thêm giữ nguyên (--giu-cu giữ cả đồ hoạ AI cũ).
-Chữ giữ chỗ: ghi work/template-fit.md — từng ô chữ + câu đang nói lúc đó — để Claude viết lại đúng theo lời (skill editor/edit-video).
+Chữ giữ chỗ: ghi work/template-fit.md — từng ô chữ + câu đang nói lúc đó — để Claude viết lại đúng theo lời (skill video-edit).
 Đồ hoạ số liệu tự lấy số trong câu nếu có.
 """
 import argparse

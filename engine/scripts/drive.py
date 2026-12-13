@@ -72,7 +72,7 @@ def save_cfg(c):
 def drive_cfg(required=True):
     d = load_cfg().get("drive") or {}
     if required and not d.get("root_id") and not d.get("sync_root"):
-        die("Studio chưa nối Drive. Làm theo skill drive (va drive setup).")
+        die("Studio chưa nối Drive. Làm theo skill setup › Drive (va drive setup).")
     return d
 
 
@@ -139,7 +139,7 @@ def setup(args):
 def status(args):
     d = drive_cfg(required=False)
     if not d:
-        info("Studio chưa nối Drive. Làm theo skill drive (va drive setup).")
+        info("Studio chưa nối Drive. Làm theo skill setup › Drive (va drive setup).")
         return 0
     info(f"Drive · chế độ {d.get('che_do', 'thu-cong')}" + (f" · đồng bộ tại {d['sync_root']}" if d.get("sync_root") else ""))
     info(f"02 Video: {d.get('root_url') or '—'}")
@@ -226,7 +226,7 @@ def footage(args):
 def latest_final(p):
     f = p.output / "final.mp4"
     if not f.exists():
-        die("Chưa có output/final.mp4 — xuất bản cuối trước (skill export, luôn hỏi duyệt).")
+        die("Chưa có output/final.mp4 — xuất bản cuối trước (skill video-edit › xuất file, luôn hỏi duyệt).")
     tl = p.work / "timeline.json"
     if tl.exists() and f.stat().st_mtime < tl.stat().st_mtime:
         die("final.mp4 cũ hơn timeline.json — đã sửa sau khi xuất. Xuất lại bản cuối (hỏi duyệt) rồi mới bàn giao.")
